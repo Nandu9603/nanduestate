@@ -2,7 +2,7 @@ import { Check, Target, Eye, Heart } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import aboutImg from "@/assets/images/about-office.jpg";
-import heroBg from "@/assets/images/hero-bg.jpg";
+import aboutHeroImg from "@/assets/images/about-hero.jpg";
 
 const values = [
   { icon: Target, title: "Our Mission", description: "To provide transparent, ethical, and client-focused real estate services that build lasting relationships and deliver exceptional value." },
@@ -22,14 +22,18 @@ const About = () => {
     <div className="min-h-screen">
       <Navbar />
 
-      {/* Hero */}
-      <div className="relative bg-primary pt-28 pb-16">
-        <div className="absolute inset-0 opacity-10">
-          <img src={heroBg} alt="" className="w-full h-full object-cover" />
-        </div>
-        <div className="relative container-max mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-3xl lg:text-5xl font-heading font-bold text-primary-foreground mb-4">About Prime Estate</h1>
-          <p className="text-primary-foreground/70 max-w-2xl mx-auto">Your trusted partner in every property journey since 2010.</p>
+      {/* Hero - Split Layout */}
+      <div className="bg-card pt-24 lg:pt-28">
+        <div className="container-max mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center py-12 lg:py-16">
+            <div>
+              <h1 className="text-4xl lg:text-5xl font-heading font-bold text-foreground mb-4">About Us</h1>
+              <p className="text-lg text-muted-foreground">Committed to Service, Guided by Principles.</p>
+            </div>
+            <div className="rounded-2xl overflow-hidden shadow-hero">
+              <img src={aboutHeroImg} alt="Real estate professional" className="w-full h-64 lg:h-80 object-cover" />
+            </div>
+          </div>
         </div>
       </div>
 
