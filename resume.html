@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Resume – Full-Stack Software Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0f0f;
+    --ink2: #3a3a3a;
+    --ink3: #6b6b6b;
+    --rule: #d8d4cc;
+    --accent: #c8440a;
+    --accent2: #1a3a5c;
+    --bg: #f7f4ee;
+    --paper: #fdfcf9;
+    --mono: 'DM Mono', monospace;
+    --serif: 'DM Serif Display', serif;
+    --sans: 'Outfit', sans-serif;
+  }
+
+  html { background: var(--bg); }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    color: var(--ink);
+  }
+
+  .page {
+    width: 780px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Decorative top bar */
+  .topbar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%);
+  }
+
+  /* Side accent line */
+  .page::before {
+    content: '';
+    position: absolute;
+    left: 220px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--rule);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    padding: 32px 24px 32px 28px;
+    background: #f0ece3;
+    border-right: 1px solid var(--rule);
+  }
+
+  .avatar {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: var(--accent2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 24px;
+    color: #fff;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+
+  .name {
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .role-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .sb-section { margin-bottom: 24px; }
+
+  .sb-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .contact-item {
+    font-size: 11px;
+    color: var(--ink2);
+    margin-bottom: 5px;
+    line-height: 1.4;
+    word-break: break-all;
+    font-family: var(--mono);
+  }
+
+  .contact-item span {
+    display: block;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink3);
+    font-family: var(--sans);
+    margin-bottom: 1px;
+  }
+
+  .skill-group { margin-bottom: 10px; }
+  .skill-group-name {
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink3);
+    margin-bottom: 5px;
+  }
+
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+  .pill {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 2px;
+    font-weight: 500;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    color: var(--ink2);
+  }
+  .pill.accent {
+    background: #fdf0ea;
+    border-color: #e8b49a;
+    color: var(--accent);
+  }
+
+  /* ── MAIN ── */
+  .main {
+    padding: 32px 32px 32px 28px;
+  }
+
+  .summary-block {
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .summary-text {
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--ink2);
+  }
+
+  .section { margin-bottom: 26px; }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .section-head-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    white-space: nowrap;
+  }
+
+  .section-head-line {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .entry { margin-bottom: 18px; }
+
+  .entry-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2px;
+    gap: 8px;
+  }
+
+  .entry-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .entry-date {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink3);
+    white-space: nowrap;
+    padding-top: 1px;
+  }
+
+  .entry-sub {
+    font-size: 11px;
+    color: var(--accent2);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .bullets { list-style: none; padding: 0; }
+  .bullets li {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--ink2);
+    padding-left: 14px;
+    position: relative;
+    margin-bottom: 3px;
+  }
+  .bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 10px;
+    top: 2px;
+  }
+
+  .tech-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .tech-tag {
+    font-family: var(--mono);
+    font-size: 9px;
+    padding: 2px 6px;
+    background: #edf2f7;
+    border: 1px solid #c8d8e8;
+    border-radius: 2px;
+    color: var(--accent2);
+    font-weight: 500;
+  }
+
+  .edu-entry {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .edu-entry:last-child { border-bottom: none; }
+  .edu-school { font-size: 12px; font-weight: 600; color: var(--ink); }
+  .edu-degree { font-size: 11px; color: var(--ink2); margin-top: 1px; }
+  .edu-date { font-family: var(--mono); font-size: 10px; color: var(--ink3); text-align: right; }
+
+  .footer-strip {
+    background: var(--accent2);
+    padding: 8px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-strip span {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.08em;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .page { border: none; box-shadow: none; width: 100%; }
+  }
+
+  .download-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 1000;
+    transition: background 0.3s ease;
+    letter-spacing: 0.05em;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .download-button:hover {
+    background: #b03500;
+  }
+
+  .download-button:active {
+    transform: scale(0.98);
+  }
+</style>
+</head>
+<body>
+<button class="download-button" onclick="downloadPDF()">⬇ Download PDF</button>
+<div class="page">
+  <div class="topbar"></div>
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="avatar">N R</div>
+      <div class="name">NANDU RACHAKONDA</div>
+      <div class="role-tag">Full-Stack Engineer</div>
+
+      <div class="sb-section">
+        <div class="sb-label">Contact</div>
+        <div class="contact-item"><span>Email</span>rachakondanandu@email.com</div>
+        <div class="contact-item"><span>Phone</span>+91 9603198571</div>
+        <div class="contact-item"><span>LinkedIn</span>linkedin.com/in/nandu-rachakonda-242146302</div>
+        <!-- <div class="contact-item"><span>GitHub</span>github.com/nandurachakonda</div> -->
+        <div class="contact-item"><span>Location</span>Hyderabad, India</div>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-label">Backend</div>
+        <div class="skill-pills">
+          <span class="pill accent">Python</span>
+          <span class="pill accent">Django</span>
+          <span class="pill accent">DRF</span>
+          <span class="pill">REST APIs</span>
+          <span class="pill">Celery</span>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-label">Frontend</div>
+        <div class="skill-pills">
+          <span class="pill">React</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">HTML5</span>
+          <span class="pill">CSS3</span>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-label">Databases</div>
+        <div class="skill-pills">
+          <span class="pill">PostgreSQL</span>
+          <span class="pill">MySQL</span>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-label">Specialities</div>
+        <div class="skill-pills">
+          <span class="pill">GIS / Cesium</span>
+          <span class="pill">YOLO</span>
+          <span class="pill">RTSP / HLS</span>
+          <span class="pill">RBAC</span>
+          <span class="pill">Git</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <div class="summary-block">
+        <div class="summary-text">
+          Full-stack software engineer with 2 years of experience building robust web applications using Django, Django REST Framework, and React. Proficient in designing RESTful APIs, managing relational databases (PostgreSQL, MySQL), and delivering seamless user experiences with HTML, CSS, and JavaScript.
+        </div>
+      </div>
+
+      <!-- PROJECTS -->
+      <div class="section">
+        <div class="section-head">
+          <span class="section-head-label">Projects</span>
+          <div class="section-head-line"></div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-top">
+            <div class="entry-title">Air Employable</div>
+            <div class="entry-date">2024 – 2025</div>
+          </div>
+          <div class="entry-sub">Django-based Air Force Radar Surveillance & Analysis System</div>
+          <ul class="bullets">
+            <li>Built a real-time 3D aircraft tracking system using Cesium.js integrated with Django backend for live radar data visualization</li>
+            <li>Designed and implemented automated scan strategy management and advanced analytics dashboards for operational decision-making</li>
+            <li>Developed RESTful APIs to handle live radar data feeds and integrated them with a responsive frontend interface</li>
+          </ul>
+          <div class="tech-tags">
+            <span class="tech-tag">Django</span>
+            <span class="tech-tag">Cesium.js</span>
+            <span class="tech-tag">DRF</span>
+            <span class="tech-tag">PostgreSQL</span>
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">Real-time</span>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-top">
+            <div class="entry-title">Animal Detection & Tracking</div>
+            <div class="entry-date">2024 – 2025</div>
+          </div>
+          <div class="entry-sub">Real-Time Wildlife Detection System</div>
+          <ul class="bullets">
+            <li>Built a real-time wildlife detection system using Django and YOLOv8, integrated with RTSP streaming and HLS for live video processing</li>
+            <li>Implemented a GIS dashboard for geospatial tracking, automated alert systems, and role-based access control (RBAC) with PostgreSQL</li>
+            <li>Optimized object detection pipelines to process live camera feeds with low-latency response for field deployment</li>
+          </ul>
+          <div class="tech-tags">
+            <span class="tech-tag">Django</span>
+            <span class="tech-tag">YOLOv8</span>
+            <span class="tech-tag">RTSP</span>
+            <span class="tech-tag">HLS</span>
+            <span class="tech-tag">PostgreSQL</span>
+            <span class="tech-tag">GIS</span>
+            <span class="tech-tag">RBAC</span>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-top">
+            <div class="entry-title">Bug Tracking System</div>
+            <div class="entry-date">2026</div>
+          </div>
+          <div class="entry-sub">Full-Stack Project & Defect Management Platform</div>
+          <ul class="bullets">
+            <li>Developed a full-stack Django application supporting multi-role project management with task assignment and defect tracking workflows</li>
+            <li>Built real-time notification systems to keep teams updated on bug status changes and project milestones</li>
+            <li>Designed a clean, responsive UI using React, HTML, CSS, and JavaScript for seamless cross-role collaboration</li>
+          </ul>
+          <div class="tech-tags">
+            <span class="tech-tag">Django</span>
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">DRF</span>
+            <span class="tech-tag">MySQL</span>
+            <span class="tech-tag">WebSockets</span>
+            <span class="tech-tag">JavaScript</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="section">
+        <div class="section-head">
+          <span class="section-head-label">Education</span>
+          <div class="section-head-line"></div>
+        </div>
+        <div class="edu-entry">
+          <div>
+            <div class="edu-school">GuruNanak Institute of Technology</div>
+            <div class="edu-degree">B.Tech  in Electronics and Communication Engineering</div>
+          </div>
+          <div class="edu-date">2020 – 2024</div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div class="footer-strip">
+    <span>FULL-STACK SOFTWARE ENGINEER</span>
+    <span>PYTHON · DJANGO · REACT · POSTGRESQL</span>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+  function downloadPDF() {
+    const element = document.querySelector('.page');
+    const opt = {
+      margin: [0, 0, 0, 0],
+      filename: 'Resume_Nandu_Rachakonda.pdf',
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { 
+        scale: 2, 
+        logging: false, 
+        useCORS: true,
+        allowTaint: true,
+        windowHeight: element.scrollHeight + 10,
+        backgroundColor: '#fdfcf9'
+      },
+      jsPDF: { format: 'a4', orientation: 'portrait', compress: false },
+      pagebreak: { mode: 'avoid-all', before: [], after: [] }
+    };
+    html2pdf().set(opt).from(element).save();
+  }
+</script>
+</body>
+</html>
